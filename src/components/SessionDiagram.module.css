@@ -1,0 +1,6 @@
+.diagram {
+  width: 100%;
+  max-width: 10rem;
+  height: auto;
+  color: var(--color-heading);
+}

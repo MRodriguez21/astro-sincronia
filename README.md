@@ -15,27 +15,27 @@ Node.js ≥ 22.
 | Comando | Acción |
 | :-- | :-- |
 | `pnpm install` | Instala dependencias |
-| `pnpm dev` | Servidor local en `http://localhost:4321` |
-| `pnpm build` | Genera el sitio estático en `./dist/` |
-| `pnpm preview` | Sirve el build localmente |
-| `pnpm astro check` | Revisión de tipos y diagnósticos |
+| `pnpm dev` | Servidor local en `http://localhost:3000` |
+| `pnpm build` | Build de producción en `./.next/` (todas las rutas se prerenderizan) |
+| `pnpm start` | Sirve el build localmente |
+| `pnpm typecheck` | Revisión de tipos con TypeScript |
 
 ## Estructura
 
 ```text
 src/
+├── app/                   Rutas (App Router): layout.tsx, page.tsx de cada ruta, not-found.tsx, fuentes
+├── components/            Logo, Header, Footer, SkyWheel, SessionCard, Newsletter, BookingEmbed… (cada uno con su .module.css)
 ├── config/site.ts         Datos del sitio: nombre, correo, redes, calendario, newsletter
 ├── content/               Contenido en Markdown
 │   ├── sesiones/          Una ficha por sesión (duración, modalidad, para quién…)
 │   └── blog/              Artículos de la Bitácora Astral
-├── content.config.ts      Esquemas de las colecciones
-├── components/            Logo, Header, Footer, SkyWheel, SessionCard, Newsletter, BookingEmbed…
-├── layouts/BaseLayout.astro
 ├── lib/
+│   ├── content.ts         Carga y valida el contenido (esquemas zod) y convierte el Markdown a HTML
+│   ├── metadata.ts        Título, descripción, URL canónica y Open Graph de cada página
 │   ├── sky.ts             Efeméride del Sol y la Luna (posiciones, fase, lunaciones)
 │   ├── wheel.ts           Geometría de la rueda zodiacal
 │   └── sky-copy.ts        Textos del cielo de hoy
-├── pages/                 Rutas del sitio
 └── styles/                tokens.css (marca) y global.css
 ```
 
@@ -49,4 +49,4 @@ git grep -n "PENDIENTE"
 
 ## Despliegue
 
-Vercel detecta Astro automáticamente: importa el repositorio y despliega `main`. No necesita adaptador porque la salida es estática.
+Vercel detecta Next.js automáticamente: importa el repositorio y despliega `main`. Hoy todas las rutas son estáticas; el proyecto queda listo para sumar rutas de servidor (API, pagos, acceso de clientes) sin cambiar de plataforma.

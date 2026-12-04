@@ -1,7 +1,11 @@
-# build output
-dist/
-# generated types
-.astro/
+# Next.js build output and generated types
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Vercel
+.vercel
 
 # dependencies
 node_modules/
@@ -15,6 +19,7 @@ pnpm-debug.log*
 
 # environment variables
 .env
+.env*.local
 .env.production
 
 # macOS-specific files

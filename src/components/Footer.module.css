@@ -1,0 +1,73 @@
+.footer {
+  --glyph-bg: var(--color-footer);
+  --logo-color: var(--color-on-footer);
+  /* Reaches every focusable child, including the Logo component. */
+  --color-focus: var(--color-on-footer);
+  margin-top: var(--section-gap);
+  padding-block: var(--space-8) var(--space-6);
+  background: var(--color-footer);
+  color: var(--color-on-footer);
+  font-size: var(--text-small);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--space-7) var(--space-6);
+}
+
+.brand p {
+  max-width: 30ch;
+  margin-top: var(--space-4);
+  color: var(--color-on-footer-soft);
+}
+
+.footer ul {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.footer ul a {
+  color: var(--color-on-footer);
+  text-decoration-color: color-mix(in oklab, var(--color-on-footer) 35%, transparent);
+}
+
+.footer ul a:hover {
+  text-decoration-color: var(--color-on-footer);
+}
+
+/* Comfortable tap targets on touch screens. */
+@media (pointer: coarse) {
+  .footer ul {
+    gap: 0;
+  }
+
+  .footer ul a {
+    display: inline-block;
+    padding-block: var(--space-3);
+  }
+}
+
+.ethics,
+.legal {
+  grid-column: 1 / -1;
+  color: var(--color-on-footer-soft);
+}
+
+.ethics {
+  padding-top: var(--space-6);
+  padding-right: max(0px, calc(100% - 70ch));
+  border-top: 1px solid color-mix(in oklab, var(--color-on-footer) 18%, transparent);
+}
+
+.legal {
+  margin-top: calc(-1 * var(--space-5));
+}
+
+@media (max-width: 47.99rem) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

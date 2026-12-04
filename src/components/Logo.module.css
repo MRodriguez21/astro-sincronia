@@ -1,0 +1,30 @@
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--logo-color, var(--color-heading));
+  font-family: var(--font-display);
+  font-size: var(--logo-size, 1.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.word {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.word em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.planet {
+  width: 0.78em;
+  height: 0.78em;
+  margin-inline: -0.03em 0.02em;
+  align-self: center;
+  translate: 0 0.1em;
+}

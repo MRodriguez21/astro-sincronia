@@ -37,8 +37,9 @@
   --color-selection: color-mix(in oklab, var(--lavanda) 70%, var(--violeta) 30%);
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
-  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* --font-cormorant and --font-jakarta are declared by next/font (src/app/fonts.ts). */
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --text-h1: clamp(2.75rem, 2.35rem + 1.6vw, 3.25rem); /* 44 → 52px */
   --text-h2: clamp(2rem, 1.85rem + 0.6vw, 2.25rem); /* 32 → 36px */

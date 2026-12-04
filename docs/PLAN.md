@@ -1,7 +1,7 @@
 # Plan de desarrollo: AstroSincronía
 
 Referencia de marca: *Guía de Identidad Visual: AstroSincronía* (resumida en [PRODUCT.md](../PRODUCT.md) y [DESIGN.md](../DESIGN.md)).
-Stack: Astro 7 (salida estática) + CSS con tokens propios, contenido en Markdown/MDX, despliegue en Vercel.
+Stack: Next.js 16 (App Router, rutas prerenderizadas) + CSS Modules con tokens propios, contenido en Markdown, despliegue en Vercel. Migrado desde Astro 7 el 2026-12-04 por decisión de la dueña o el dueño, pensando en pagos y otras funciones de servidor.
 
 ## Principios que guían cada fase
 
@@ -17,7 +17,7 @@ Para no caer en una web genérica hecha con IA, toda UI nueva pasa por los tres 
 | Momento | Skill | Uso |
 |---|---|---|
 | Antes de diseñar | `frontend-design` | Plan breve de color, tipo y layout (con wireframe ASCII), revisado contra los patrones genéricos antes de escribir código. |
-| Antes de diseñar | `ui-ux-pro-max` | Consultas puntuales por dominio (`--domain ux`, `--stack astro`) para accesibilidad, formularios y navegación. La paleta y las fuentes que sugiera **no** sustituyen a las de la guía. |
+| Antes de diseñar | `ui-ux-pro-max` | Consultas puntuales por dominio (`--domain ux`, `--stack nextjs`) para accesibilidad, formularios y navegación. La paleta y las fuentes que sugiera **no** sustituyen a las de la guía. |
 | Durante y al terminar | `impeccable` | Contrato de dirección por superficie (`.impeccable/surfaces/`), `craft-floor`, detector (`impeccable detect`), capturas (`first-viewport`) y, al cerrar una fase, `critique`, `audit` y `polish`. |
 
 > El plugin Impeccable (v4.13.1) está instalado a nivel de proyecto. `/impeccable` y sus agentes quedan disponibles al abrir una sesión nueva de Claude Code.
@@ -26,7 +26,7 @@ Para no caer en una web genérica hecha con IA, toda UI nueva pasa por los tres 
 
 ## Fase 0: Bases ✅ (esta entrega)
 
-- Proyecto Astro 7 estático, TypeScript estricto, MDX, fuentes autoalojadas (Cormorant Garamond y Plus Jakarta Sans).
+- Proyecto Astro 7 estático (migrado a Next.js 16 el 2026-12-04), TypeScript estricto, MDX, fuentes autoalojadas (Cormorant Garamond y Plus Jakarta Sans).
 - Tokens de diseño desde la guía (`src/styles/tokens.css`) y estilos base: selección, foco visible, caret, scrollbar y subrayados con la paleta, textura de papel suave.
 - Componentes de marca: logotipo con el planeta como "o", header con menú móvil accesible, footer en Azul Tinta con aviso ético.
 - **Rueda "El cielo de hoy"**: carta en línea fina con el Sol y la Luna en su posición real, fase lunar dibujada y la próxima luna nueva o llena. Efeméride propia (`src/lib/sky.ts`), verificada contra los eclipses de 2026 con un error de ~3 minutos.
@@ -40,8 +40,8 @@ Para no caer en una web genérica hecha con IA, toda UI nueva pasa por los tres 
 Objetivo: eliminar todos los `[PENDIENTE]`.
 
 - [ ] Nombre profesional, correo y redes → `src/config/site.ts`.
-- [ ] Biografía, historia de cómo se unieron psicología y astrología, y formación → `src/pages/index.astro` (sección Sobre mí).
-- [ ] Retrato con luz natural (sin poses rígidas), exportado en AVIF/WebP con `astro:assets`.
+- [ ] Biografía, historia de cómo se unieron psicología y astrología, y formación → `src/app/page.tsx` (sección Sobre mí).
+- [ ] Retrato con luz natural (sin poses rígidas), exportado en AVIF/WebP con `next/image`.
 - [ ] Duración, precio, moneda y qué incluye cada sesión → `src/content/sesiones/*.md`.
 - [ ] Plataforma de videollamada, plazo de entrega de la grabación, medios de pago y política de cancelación → sesiones y FAQ.
 - [ ] Ampliar las preguntas frecuentes con dudas reales de clientes.

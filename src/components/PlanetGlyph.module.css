@@ -1,0 +1,3 @@
+.sphere {
+  fill: var(--glyph-bg, var(--color-canvas));
+}

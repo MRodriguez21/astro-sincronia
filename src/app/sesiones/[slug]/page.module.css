@@ -1,0 +1,74 @@
+.header {
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.back {
+  font-size: var(--text-ui);
+  font-weight: 500;
+  letter-spacing: var(--tracking-ui);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+  margin-top: var(--space-6);
+}
+
+.moment {
+  margin-top: var(--space-2);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.summary {
+  max-width: 52ch;
+  margin-block: var(--space-5) var(--space-6);
+}
+
+.card {
+  --diagram-bg: var(--color-surface);
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.card dl {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  font-size: var(--text-small);
+}
+
+.card dt {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.card dd {
+  margin: 0;
+}
+
+.body h2 {
+  font-size: 1.75rem;
+}
+
+.booking {
+  margin-top: var(--section-gap);
+  scroll-margin-top: var(--space-6);
+}
+
+.booking h2 {
+  margin-bottom: var(--space-6);
+}
+
+@media (max-width: 55.99rem) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}

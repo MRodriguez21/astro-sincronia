@@ -1,0 +1,15 @@
+.booking {
+  width: 100%;
+  min-height: 44rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-canvas);
+}
+
+.fallback {
+  padding: var(--space-6);
+  border: 1px solid var(--color-surface-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  max-width: var(--measure);
+}

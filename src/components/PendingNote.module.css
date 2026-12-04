@@ -1,0 +1,8 @@
+.note {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-control);
+  color: var(--color-heading);
+  font-size: var(--text-small);
+}

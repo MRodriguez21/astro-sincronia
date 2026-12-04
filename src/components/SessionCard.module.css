@@ -1,0 +1,119 @@
+/* Lavender card; the diagram sits in its own pale plate. */
+.session {
+  container-type: inline-size;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+}
+
+.figure {
+  --diagram-bg: var(--color-canvas);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  border: 1px solid var(--color-surface-line);
+  border-radius: var(--radius-control);
+  background: var(--color-canvas);
+  color: var(--color-heading);
+}
+
+.figure > svg {
+  width: 100%;
+  max-width: 12rem;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-inline: var(--space-2);
+}
+
+.title {
+  margin-top: var(--space-5);
+  font-size: var(--text-h3);
+}
+
+.moment {
+  margin-top: var(--space-1);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.summary {
+  margin-top: var(--space-4);
+}
+
+.for {
+  margin-top: var(--space-3);
+}
+
+.for span {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-surface-line);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.facts dt {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.action {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Wide card (one per row on tablets): the diagram plate on the left, the text beside it. */
+@container (min-width: 34rem) {
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+    padding: var(--space-4);
+  }
+
+  .figure {
+    aspect-ratio: 1;
+  }
+
+  .body {
+    padding: var(--space-2) var(--space-4) var(--space-2) 0;
+  }
+
+  .title {
+    margin-top: 0;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, max-content);
+    column-gap: var(--space-7);
+    margin-bottom: var(--space-5);
+  }
+}

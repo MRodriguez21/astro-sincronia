@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (static output), deployed on Vercel. Chosen by the owner on 2026-12-04. Booking calendar and newsletter provider are undecided: components must accept either Calendly or Cal.com, and any email provider, through configuration.
+Next.js 16 (App Router, TypeScript, CSS Modules), deployed on Vercel. Every route is prerendered today; server features (payments, client login, API routes) can be added later. The owner first chose Astro and switched to Next.js on 2026-12-04. Booking calendar and newsletter provider are undecided: components must accept either Calendly or Cal.com, and any email provider, through configuration.
 
 ## Users
 

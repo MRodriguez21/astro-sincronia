@@ -1,0 +1,18 @@
+.header {
+  padding-block: var(--space-9) var(--space-7);
+}
+
+.header h1 {
+  max-width: 22ch;
+}
+
+.lede {
+  max-width: 52ch;
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 47.99rem) {
+  .header {
+    padding-block: var(--space-7) var(--space-6);
+  }
+}

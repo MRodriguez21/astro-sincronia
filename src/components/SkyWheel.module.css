@@ -1,0 +1,177 @@
+.sky {
+  color: var(--color-heading);
+}
+
+.wheel {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rings circle {
+  stroke-width: 1;
+}
+
+.faint {
+  stroke-opacity: 0.45;
+}
+
+.scale line {
+  stroke-width: 0.9;
+}
+
+.scale .tick {
+  stroke-width: 0.7;
+  stroke-opacity: 0.6;
+}
+
+.label {
+  fill: currentColor;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.planetCore {
+  stroke-width: 1;
+}
+
+.coreSphere {
+  fill: var(--glyph-bg, var(--color-canvas));
+}
+
+.chord {
+  stroke: currentColor;
+  stroke-width: 0.9;
+  stroke-dasharray: 3 5;
+  stroke-opacity: 0.55;
+}
+
+.disc {
+  fill: var(--glyph-bg, var(--color-canvas));
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+
+.sunDot,
+.moonShadow {
+  fill: currentColor;
+}
+
+.moonShadow {
+  fill-opacity: 0.78;
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 44ch;
+  margin: var(--space-5) auto 0;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.caption a {
+  justify-self: center;
+  margin-top: var(--space-2);
+  font-weight: 500;
+}
+
+/* A drawn key so the marks on the wheel can be read without prior knowledge. */
+.key {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-2);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.key svg {
+  width: 1rem;
+  height: 1rem;
+  overflow: visible;
+}
+
+.key .disc {
+  stroke-width: 1;
+}
+
+@media (pointer: coarse) {
+  .caption a {
+    padding-block: var(--space-3);
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .label {
+    font-size: 26px;
+  }
+}
+
+/* The one orchestrated moment: rings draw in, then the bodies settle. */
+@media (prefers-reduced-motion: no-preference) {
+  .rings circle {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sky-draw 1.6s var(--ease-out) forwards;
+  }
+
+  .rings circle:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .rings circle:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  .rings circle:nth-child(4) {
+    animation-delay: 0.36s;
+  }
+
+  .scale,
+  .labels,
+  .planetCore {
+    opacity: 0;
+    animation: sky-fade 1s var(--ease-out) 0.7s forwards;
+  }
+
+  .bodies {
+    opacity: 0;
+    filter: blur(3px);
+    animation: sky-settle 0.9s var(--ease-out) 1.35s forwards;
+  }
+}
+
+@keyframes sky-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sky-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sky-settle {
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
