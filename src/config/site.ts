@@ -37,5 +37,6 @@ export const site = {
     { label: 'Inicio', href: '/' },
     { label: 'Sesiones', href: '/sesiones/' },
     { label: 'Blog', href: '/blog/' },
+    { label: 'Preguntas', href: '/preguntas-frecuentes/' },
   ],
 } as const;

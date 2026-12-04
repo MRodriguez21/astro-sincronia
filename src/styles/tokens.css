@@ -11,6 +11,9 @@
   --lavanda: #e8e1f4; /* 2635 C */
   --zafiro: #2c5282; /* 7685 C */
 
+  /* Functional (not brand): form errors only. Approved by the owner 2026-12-04. */
+  --rojo-error: #9b1c31;
+
   /* Semantic colour */
   --color-canvas: var(--blanco-nube);
   --color-text: var(--azul-tinta);
@@ -19,6 +22,8 @@
   --color-line: color-mix(in oklab, var(--violeta) 24%, var(--blanco-nube));
   --color-line-strong: color-mix(in oklab, var(--violeta) 55%, var(--blanco-nube));
   --color-surface: var(--lavanda);
+  /* Ground of a framed plate (the sky wheel): lavender breathed onto the canvas. */
+  --color-plate: color-mix(in oklab, var(--lavanda) 30%, var(--blanco-nube));
   --color-surface-line: color-mix(in oklab, var(--violeta) 18%, var(--lavanda));
   --color-action: var(--zafiro);
   --color-action-hover: color-mix(in oklab, var(--zafiro) 82%, var(--azul-tinta));
@@ -26,6 +31,8 @@
   --color-footer: var(--azul-tinta);
   --color-on-footer: var(--blanco-nube);
   --color-on-footer-soft: var(--lavanda);
+  --color-input: color-mix(in oklab, var(--blanco-nube) 60%, #fff);
+  --color-error: var(--rojo-error);
   --color-focus: var(--zafiro);
   --color-selection: color-mix(in oklab, var(--lavanda) 70%, var(--violeta) 30%);
 
@@ -36,6 +43,7 @@
   --text-h1: clamp(2.75rem, 2.35rem + 1.6vw, 3.25rem); /* 44 → 52px */
   --text-h2: clamp(2rem, 1.85rem + 0.6vw, 2.25rem); /* 32 → 36px */
   --text-h3: 1.625rem; /* 26px */
+  --text-h4: 1.375rem; /* 22px: subheads inside a section */
   --text-body: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem); /* 17 → 18px */
   --text-ui: 0.9375rem; /* 15px menu and buttons */
   --text-small: 0.875rem;

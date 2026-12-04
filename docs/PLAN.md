@@ -20,7 +20,7 @@ Para no caer en una web genérica hecha con IA, toda UI nueva pasa por los tres 
 | Antes de diseñar | `ui-ux-pro-max` | Consultas puntuales por dominio (`--domain ux`, `--stack astro`) para accesibilidad, formularios y navegación. La paleta y las fuentes que sugiera **no** sustituyen a las de la guía. |
 | Durante y al terminar | `impeccable` | Contrato de dirección por superficie (`.impeccable/surfaces/`), `craft-floor`, detector (`impeccable detect`), capturas (`first-viewport`) y, al cerrar una fase, `critique`, `audit` y `polish`. |
 
-> Impeccable está registrado como marketplace, pero el plugin no está instalado. Instálalo con `/plugin install impeccable@impeccable` para tener `/impeccable` disponible, sus agentes de revisión final y el hook automático del detector.
+> El plugin Impeccable (v4.13.1) está instalado a nivel de proyecto. `/impeccable` y sus agentes quedan disponibles al abrir una sesión nueva de Claude Code.
 
 ---
 
@@ -57,9 +57,13 @@ Objetivo: eliminar todos los `[PENDIENTE]`.
 
 ## Fase 3: Diseño fino con los skills
 
-- [ ] Instalar el plugin Impeccable y ejecutar `/impeccable document` para generar el DESIGN.md formal y `.impeccable/design.json`.
-- [ ] `/impeccable critique` y `/impeccable audit` sobre Home, Sesiones y detalle de sesión; aplicar `/impeccable polish`.
-- [ ] Revisión final con el agente `impeccable-finish-reviewer` (no se ejecutó en la Fase 0 porque el plugin no estaba instalado).
+- [x] Instalar el plugin Impeccable y ejecutar `/impeccable document` para generar el DESIGN.md formal y `.impeccable/design.json` (North Star: "La lámina de efemérides").
+- [x] Elegir la dirección del Home entre dos propuestas: "La lámina de efemérides" (elegida) y "La sala de lectura en calma".
+- [x] `/impeccable critique` (28/40) y `/impeccable audit` (15/20) sobre el Home; `/impeccable polish` aplicado.
+- [ ] `/impeccable critique` y `/impeccable audit` sobre Sesiones y detalle de sesión.
+- [ ] Pendientes del Home que dependen de contenido real: retrato más pequeño mientras no haya foto (C19) y control previo al lanzamiento que falle si quedan `[PENDIENTE]` (C20).
+- [x] Revisión final del Home con `impeccable-finish-reviewer`: resultado "fix"; corregidos el tono del papel (la textura lo teñía de violeta), la cita de lo que fija el brief y dos desajustes de DESIGN.md.
+- [ ] Revisión final de Sesiones y detalle de sesión.
 - [ ] Ilustraciones de línea fina en `#330072` para las sesiones y las portadas del blog, hechas a mano en SVG, no iconos genéricos.
 - [ ] Dirección fotográfica: luz natural, cielo despejado, texturas de papel.
 - [ ] Revisar el ritmo vertical en todas las páginas a 375, 768, 1024 y 1440 px.

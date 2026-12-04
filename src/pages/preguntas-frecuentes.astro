@@ -3,8 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../config/site';
 
-const faqs = [
+const faqs: { id?: string; q: string; a: string }[] = [
   {
+    id: 'hora-de-nacimiento',
     q: '¿Qué pasa si no sé mi hora exacta de nacimiento?',
     a: 'Podemos trabajar igual. Sin la hora exacta no es posible calcular con precisión el ascendente ni las casas, así que la lectura se centra en los planetas y sus relaciones. Si tienes una hora aproximada, también sirve como referencia; te recomiendo buscarla en tu partida o acta de nacimiento.',
   },
@@ -37,14 +38,24 @@ const faqs = [
 
   <section class="wrap faq" aria-label="Preguntas frecuentes">
     {
-      faqs.map(({ q, a }) => (
-        <details class="faq__item">
+      faqs.map(({ id, q, a }) => (
+        <details class="faq__item" id={id}>
           <summary>{q}</summary>
           <p class:list={{ pending: a.startsWith('[PENDIENTE]') }}>{a.replace('[PENDIENTE] ', '')}</p>
         </details>
       ))
     }
   </section>
+
+  <script>
+    // A link to a question (e.g. #hora-de-nacimiento) opens its answer.
+    const openFromHash = () => {
+      const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  </script>
 
   <section class="wrap contact" id="contacto" aria-labelledby="contacto-title">
     <h2 id="contacto-title">Escríbeme</h2>

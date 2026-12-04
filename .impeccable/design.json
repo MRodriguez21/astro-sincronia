@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T19:05:33+00:00",
+  "title": "Design System: AstroSincronía",
+  "extensions": {
+    "colorMeta": {
+      "blanco-nube": {
+        "role": "neutral",
+        "displayName": "Blanco Nube Cálido",
+        "canonical": "#F6F5F2",
+        "oklch": "oklch(97.0% 0.004 91.4)",
+        "purpose": "Page ground with a faint neutral paper grain centred on the same colour; pale insets; text on dark and on sapphire.",
+        "tonalRamp": [
+          "#0C0B09",
+          "#262523",
+          "#43423F",
+          "#62615F",
+          "#838280",
+          "#A6A5A2",
+          "#CAC9C6",
+          "#EFEEEB"
+        ]
+      },
+      "azul-tinta": {
+        "role": "neutral",
+        "displayName": "Azul Tinta Profundo",
+        "canonical": "#13294B",
+        "oklch": "oklch(28.3% 0.069 258.9)",
+        "purpose": "All body text, never pure black; footer ground.",
+        "tonalRamp": [
+          "#060B15",
+          "#192538",
+          "#2F4260",
+          "#496288",
+          "#6984AC",
+          "#90A6C9",
+          "#BACAE4",
+          "#E6EFFE"
+        ]
+      },
+      "violeta-evolutivo": {
+        "role": "primary",
+        "displayName": "Violeta Evolutivo",
+        "canonical": "#330072",
+        "oklch": "oklch(29.0% 0.162 292.2)",
+        "purpose": "Titles, wordmark and every line drawing.",
+        "tonalRamp": [
+          "#0C061F",
+          "#28184D",
+          "#462E81",
+          "#6649B3",
+          "#876CDA",
+          "#A794F1",
+          "#CABEFF",
+          "#EFE9FF"
+        ]
+      },
+      "lavanda-niebla": {
+        "role": "secondary",
+        "displayName": "Lavanda Niebla",
+        "canonical": "#E8E1F4",
+        "oklch": "oklch(92.1% 0.027 302.6)",
+        "purpose": "Session cards, about box, quotes, pending notes.",
+        "tonalRamp": [
+          "#0C0A0E",
+          "#26232B",
+          "#443F4C",
+          "#645E6E",
+          "#857F90",
+          "#A7A2B1",
+          "#CBC7D2",
+          "#EFEDF3"
+        ]
+      },
+      "azul-zafiro": {
+        "role": "primary",
+        "displayName": "Azul Zafiro Medio",
+        "canonical": "#2C5282",
+        "oklch": "oklch(43.5% 0.091 255.2)",
+        "purpose": "Actions only: buttons, links, focus.",
+        "tonalRamp": [
+          "#040B17",
+          "#12263E",
+          "#254369",
+          "#3C6394",
+          "#5C85B8",
+          "#85A8D4",
+          "#B3CBEC",
+          "#E2F0FF"
+        ]
+      },
+      "azul-tinta-suave": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "color-mix(in oklab, #13294B 82%, #F6F5F2)"
+      },
+      "azul-zafiro-hondo": {
+        "role": "primary",
+        "displayName": "Zafiro hondo (hover)",
+        "canonical": "color-mix(in oklab, #2C5282 82%, #13294B)"
+      },
+      "lamina": {
+        "role": "neutral",
+        "displayName": "Lámina",
+        "canonical": "color-mix(in oklab, #E8E1F4 30%, #F6F5F2)"
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "color-mix(in oklab, #330072 24%, #F6F5F2)"
+      },
+      "linea-marcada": {
+        "role": "neutral",
+        "displayName": "Línea marcada",
+        "canonical": "color-mix(in oklab, #330072 55%, #F6F5F2)"
+      },
+      "linea-lavanda": {
+        "role": "neutral",
+        "displayName": "Línea lavanda",
+        "canonical": "color-mix(in oklab, #330072 18%, #E8E1F4)"
+      },
+      "seleccion": {
+        "role": "neutral",
+        "displayName": "Selección",
+        "canonical": "color-mix(in oklab, #E8E1F4 70%, #330072)"
+      },
+      "campo": {
+        "role": "neutral",
+        "displayName": "Campo",
+        "canonical": "color-mix(in oklab, #F6F5F2 60%, #fff)",
+        "purpose": "Ground of text inputs."
+      },
+      "rojo-error": {
+        "role": "functional",
+        "displayName": "Rojo error",
+        "canonical": "#9B1C31",
+        "purpose": "Form errors only; functional, not brand (owner-approved 2026-12-04)."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "H1 of each page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles (H2)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and subsection titles (H3)."
+      },
+      "moment": {
+        "displayName": "Moment",
+        "purpose": "Italic one-line 'moment of life' under a session title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text, measure ≤ 62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Menu, buttons and secondary links; sentence case."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Session facts, captions, helper text."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "A subhead inside a section, e.g. Formación (--text-h4)."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All UI state transitions and the sky wheel draw-in."
+      },
+      {
+        "name": "duration-ui",
+        "value": "200ms",
+        "purpose": "Hover and focus transitions."
+      },
+      {
+        "name": "sky-draw",
+        "value": "1.6s stroke draw, rings staggered 0.12s; bodies settle at 1.35s over 0.9s",
+        "purpose": "The only self-running animation: the sky wheel on load. Reduced motion shows the final state."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rule-head-stack",
+        "value": "30rem"
+      },
+      {
+        "name": "header-menu, hero, about and newsletter stack",
+        "value": "56rem"
+      },
+      {
+        "name": "sessions-single (cards turn horizontal)",
+        "value": "64rem"
+      },
+      {
+        "name": "session-card-wide (container)",
+        "value": "34rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled sapphire: the one main next step in a view.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Explorar mis sesiones</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75rem 1.5rem;border:1.5px solid var(--color-action,#2C5282);border-radius:8px;background:var(--color-action,#2C5282);color:var(--color-on-action,#F6F5F2);font-family:var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);font-size:.9375rem;font-weight:500;letter-spacing:.5px;line-height:1.2;text-decoration:none;transition:background-color 200ms cubic-bezier(.16,1,.3,1),border-color 200ms cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:#274A78;border-color:#274A78}.ds-btn-primary:focus-visible{outline:2px solid #2C5282;outline-offset:3px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Sapphire outline for secondary actions such as a card's \"Ver detalles y reservar\".",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\">Ver detalles y reservar</a>",
+      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75rem 1.5rem;border:1.5px solid #2C5282;border-radius:8px;background:transparent;color:#2C5282;font-family:var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);font-size:.9375rem;font-weight:500;letter-spacing:.5px;line-height:1.2;text-decoration:none;transition:background-color 200ms cubic-bezier(.16,1,.3,1),color 200ms cubic-bezier(.16,1,.3,1)}.ds-btn-quiet:hover{background:#2C5282;color:#F6F5F2}.ds-btn-quiet:focus-visible{outline:2px solid #2C5282;outline-offset:3px}"
+    },
+    {
+      "name": "Email Input",
+      "kind": "input",
+      "refersTo": "input-email",
+      "description": "Newsletter field with label and helper line.",
+      "html": "<label class=\"ds-field\"><span>Tu correo electrónico</span><input type=\"email\" placeholder=\"nombre@correo.com\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;font-family:var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);color:#13294B}.ds-field span{font-size:.875rem;font-weight:600}.ds-field input{min-height:48px;padding:0 16px;border:1px solid #8075AF;border-radius:8px;background:#FAF9F7;color:#13294B;font:inherit;font-size:1.0625rem;transition:border-color 200ms cubic-bezier(.16,1,.3,1)}.ds-field input::placeholder{color:#374A68;opacity:1}.ds-field input:hover{border-color:#330072}.ds-field input:focus-visible{outline:2px solid #2C5282;outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Header links in sentence case; the current page carries a violet underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Inicio</a><a href=\"#\">Sesiones</a><a href=\"#\">Blog</a></nav>",
+      "css": ".ds-nav{display:flex;gap:24px;padding-bottom:12px;border-bottom:1px solid #C1BCD5;font-family:var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);font-size:.9375rem;font-weight:500;letter-spacing:.5px}.ds-nav a{color:#13294B;text-decoration:none;padding-block:4px;border-bottom:1px solid transparent;transition:border-color 200ms cubic-bezier(.16,1,.3,1)}.ds-nav a:hover{border-bottom-color:#8075AF}.ds-nav a[aria-current=page]{border-bottom-color:#330072}"
+    },
+    {
+      "name": "Session Card",
+      "kind": "card",
+      "refersTo": "session-card",
+      "description": "Lavender field; the diagram sits on a pale inset; \"Para quién\" at reading size; duration and modality under a hairline. Turns horizontal at 34rem container width.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card__fig\"><svg viewBox=\"0 0 160 96\" width=\"120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"><circle cx=\"80\" cy=\"48\" r=\"38\"/><circle cx=\"80\" cy=\"48\" r=\"28\"/><circle cx=\"80\" cy=\"48\" r=\"9\"/></svg></div><h3>Carta Astral Natal</h3><p class=\"ds-card__moment\">La sesión base, para empezar</p><p>Una lectura completa de tu carta natal.</p><p class=\"ds-card__for\"><b>Para quién:</b> si es tu primera lectura.</p><dl><div><dt>Duración</dt><dd>90 minutos</dd></div><div><dt>Modalidad</dt><dd>Online</dd></div></dl></article>",
+      "css": ".ds-card{max-width:22rem;padding:16px 16px 24px;border-radius:12px;background:#E8E1F4;color:#13294B;font-family:var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);line-height:1.6}.ds-card__fig{display:grid;place-items:center;padding:24px 16px;border:1px solid #C3BADE;border-radius:8px;background:#F6F5F2;color:#330072}.ds-card h3,.ds-card p,.ds-card dl{margin:0 8px}.ds-card h3{margin-top:24px;color:#330072;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.625rem;font-weight:600;line-height:1.15}.ds-card__moment{color:#330072;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.1875rem;font-weight:500}.ds-card dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:24px;padding-top:16px;border-top:1px solid #C3BADE;font-size:.875rem}.ds-card dt{color:#330072;font-weight:600}.ds-card dd{margin:0}.ds-card__for{margin-top:12px}.ds-card__for b{color:#330072;font-weight:600}"
+    },
+    {
+      "name": "Sky Plate",
+      "kind": "custom",
+      "refersTo": "sky-plate",
+      "description": "Signature: today's sky wheel framed as a plate, with a drawn Sol/Luna key and a caption naming the signs, the phase and the next lunation.",
+      "html": "<figure class=\"ds-plate\"><svg viewBox=\"-300 -300 600 600\" fill=\"none\" stroke=\"#330072\"><circle r=\"280\"/><circle r=\"228\"/><circle r=\"150\" stroke-opacity=\".5\"/><circle r=\"34\" stroke-opacity=\".5\"/><circle cx=\"60\" cy=\"-190\" r=\"13\"/><circle cx=\"60\" cy=\"-190\" r=\"2.4\" fill=\"#330072\"/></svg><figcaption>Hoy el Sol está en Sagitario y la Luna en Libra.</figcaption></figure>",
+      "css": ".ds-plate{margin:0;max-width:24rem;padding:24px;border:1px solid #C1BCD5;border-radius:12px;background:#F2EFF3;color:#13294B;font-family:var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);text-align:center}.ds-plate svg{display:block;width:100%}.ds-plate figcaption{margin-top:16px;font-size:.875rem;line-height:1.5}"
+    },
+    {
+      "name": "Ruled Section Title",
+      "kind": "custom",
+      "description": "Section title ruled out to the margin with one hairline, like a plate heading.",
+      "html": "<div class=\"ds-rule-head\"><h2>Elige la lectura según el <em>momento</em> que vives</h2></div>",
+      "css": ".ds-rule-head{display:grid;grid-template-columns:auto minmax(48px,1fr);align-items:center;gap:24px}.ds-rule-head::after{content:'';height:1px;background:#C1BCD5}.ds-rule-head h2{margin:0;color:#330072;font-family:'Cormorant Garamond',Georgia,serif;font-size:2.25rem;font-weight:600;line-height:1.12;letter-spacing:-.01em}.ds-rule-head em{font-weight:500}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La lámina de efemérides",
+    "overview": "**Creative North Star: \"La lámina de efemérides\"**\n\nThe site reads as an ephemeris plate: a sheet of warm paper where the sky is drawn in hairline violet, annotated with care and framed like a plate in an old atlas. Astrology appears as a map you can read, not a mystery you have to believe. The one signature piece is today's sky wheel, set in its own plate in the first view; everything else stays still and calm.\n\nDensity is spacious. Text blocks breathe, sections are separated by generous gaps, and each section title is ruled out to the margin with a single hairline, like the heading of a plate. Fields are soft and close rather than technical: flat lavender cards with 12px corners hold the sessions and the about section, and inside them the line drawings sit on pale paper insets, so precision lives in the stroke and warmth lives in the surfaces.\n\nConfirmed rejections, from the guide: no black space backgrounds, no glowing gradients, no mystic stock imagery. The only dark area is the footer.",
+    "keyCharacteristics": [
+      "Warm paper canvas with a faint grain; hairline violet drawing.",
+      "Today's sky wheel framed as a plate; the only element that moves on its own.",
+      "Section titles ruled out to the margin with one hairline.",
+      "Flat lavender fields with pale insets for diagrams and portraits; no shadows.",
+      "One sapphire for action; ink-blue for reading; violet for titles and line art."
+    ],
+    "rules": [
+      {
+        "name": "The One Sapphire Rule",
+        "body": "Azul Zafiro marks what you can act on and nothing else. A decorative sapphire line or fill is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Footer-Only Dark Rule",
+        "body": "Azul Tinta is a ground only in the footer. Every other surface is paper, plate or lavender.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Italic Word Rule",
+        "body": "Each title carries at most one italic word (Cormorant 500 italic), and it marks the emotional or astrological idea: *naciste*, *momento*, *cielo*, *lunación*.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shouting Rule",
+        "body": "No all-caps labels, no kickers or eyebrows above titles. A title speaks for itself.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Surfaces never lift. If something needs to stand apart, give it a field, a hairline or space, never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the semantic tokens from `src/styles/tokens.css`; never raw hex in components.",
+      "Do draw new illustrations as hairline violet SVG (1.1px stroke, round caps), set on paper or a pale inset.",
+      "Do rule section titles out to the margin with one 1px Línea hairline on the home page (the shared `.rule-head` pattern).",
+      "Do keep lavender fields flat, with 12px corners and pale insets for figures.",
+      "Do respect `prefers-reduced-motion`: show the final state."
+    ],
+    "donts": [
+      "Don't add shadows, gradients or glass effects.",
+      "Don't use black or dark space backgrounds anywhere except the footer.",
+      "Don't add another self-running animation or scroll reveal; the sky wheel is the only one.",
+      "Don't use Unicode zodiac glyphs or emoji as icons; signs are set as words.",
+      "Don't put a kicker, eyebrow or all-caps label above a title, or number sections that aren't a real sequence.",
+      "Don't use sapphire for anything that is not an action."
+    ]
+  }
+}

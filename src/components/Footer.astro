@@ -3,6 +3,8 @@ import Logo from './Logo.astro';
 import { site } from '../config/site';
 
 const social = site.social.filter((item) => item.url);
+// The FAQ gets its fuller footer label below.
+const footerNav = site.nav.filter((item) => item.href !== '/preguntas-frecuentes/');
 const year = new Date().getFullYear();
 ---
 
@@ -15,7 +17,7 @@ const year = new Date().getFullYear();
 
     <nav aria-label="Pie de página">
       <ul>
-        {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         <li><a href="/preguntas-frecuentes/">Preguntas frecuentes y contacto</a></li>
       </ul>
     </nav>
@@ -49,6 +51,8 @@ const year = new Date().getFullYear();
   .site-footer {
     --glyph-bg: var(--color-footer);
     --logo-color: var(--color-on-footer);
+    /* Reaches every focusable child, including the Logo component. */
+    --color-focus: var(--color-on-footer);
     margin-top: var(--section-gap);
     padding-block: var(--space-8) var(--space-6);
     background: var(--color-footer);
@@ -84,8 +88,16 @@ const year = new Date().getFullYear();
     text-decoration-color: var(--color-on-footer);
   }
 
-  .site-footer :focus-visible {
-    outline-color: var(--color-on-footer);
+  /* Comfortable tap targets on touch screens. */
+  @media (pointer: coarse) {
+    .site-footer ul {
+      gap: 0;
+    }
+
+    .site-footer ul a {
+      display: inline-block;
+      padding-block: var(--space-3);
+    }
   }
 
   .site-footer__ethics,

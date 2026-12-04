@@ -14,11 +14,11 @@ Node.js ≥ 22.
 
 | Comando | Acción |
 | :-- | :-- |
-| `npm install` | Instala dependencias |
-| `npm run dev` | Servidor local en `http://localhost:4321` |
-| `npm run build` | Genera el sitio estático en `./dist/` |
-| `npm run preview` | Sirve el build localmente |
-| `npx astro check` | Revisión de tipos y diagnósticos |
+| `pnpm install` | Instala dependencias |
+| `pnpm dev` | Servidor local en `http://localhost:4321` |
+| `pnpm build` | Genera el sitio estático en `./dist/` |
+| `pnpm preview` | Sirve el build localmente |
+| `pnpm astro check` | Revisión de tipos y diagnósticos |
 
 ## Estructura
 

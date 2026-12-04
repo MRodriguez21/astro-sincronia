@@ -12,48 +12,80 @@ const { title, diagram, moment, summary, duration, modality, forWhom } = session
 const Heading = headingLevel;
 const time = pending(duration);
 const href = `/sesiones/${session.id}/`;
+// The card keeps the first clause ("Online"); the section text and the detail page give the full modality.
+const modalityShort = modality.split(',')[0];
 ---
 
 <article class="session">
-  <SessionDiagram kind={diagram} />
-  <Heading class="session__title">{title}</Heading>
-  <p class="session__moment">{moment}</p>
-  <p class="session__summary">{summary}</p>
+  <div class="session__inner">
+    <div class="session__figure">
+      <SessionDiagram kind={diagram} />
+    </div>
 
-  <dl class="session__facts">
-    <div>
-      <dt>Duración</dt>
-      <dd class:list={{ pending: time.pending }} title={time.pending ? PENDING_TITLE : undefined}>{time.text}</dd>
-    </div>
-    <div>
-      <dt>Modalidad</dt>
-      <dd>{modality}</dd>
-    </div>
-    <div>
-      <dt>Para quién</dt>
-      <dd>{forWhom}</dd>
-    </div>
-  </dl>
+    <div class="session__body">
+      <Heading class="session__title">{title}</Heading>
+      <p class="session__moment">{moment}</p>
+      <p class="session__summary">{summary}</p>
+      <p class="session__for"><span>Para quién:</span> {forWhom}</p>
 
-  <a class="button button--quiet session__action" href={href}>
-    Ver detalles y reservar<span class="visually-hidden">: {title}</span>
-  </a>
+      <dl class="session__facts">
+        <div>
+          <dt>Duración</dt>
+          <dd class:list={{ pending: time.pending }} title={time.pending ? PENDING_TITLE : undefined}>{time.text}</dd>
+        </div>
+        <div>
+          <dt>Modalidad</dt>
+          <dd>{modalityShort}</dd>
+        </div>
+      </dl>
+
+      <a class="button button--quiet session__action" href={href}>
+        Ver detalles y reservar<span class="visually-hidden">: {title}</span>
+      </a>
+    </div>
+  </div>
 </article>
 
 <style>
+  /* Lavender card; the diagram sits in its own pale plate. */
   .session {
-    display: flex;
-    flex-direction: column;
-    padding: var(--space-6) var(--space-5) var(--space-5);
+    container-type: inline-size;
     border-radius: var(--radius-card);
     background: var(--color-surface);
   }
 
-  .session :global(.diagram) {
-    margin-bottom: var(--space-5);
+  .session__inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-4) var(--space-4) var(--space-5);
+  }
+
+  .session__figure {
+    --diagram-bg: var(--color-canvas);
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    border: 1px solid var(--color-surface-line);
+    border-radius: var(--radius-control);
+    background: var(--color-canvas);
+    color: var(--color-heading);
+  }
+
+  .session__figure :global(.diagram) {
+    width: 100%;
+    max-width: 12rem;
+  }
+
+  .session__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-inline: var(--space-2);
   }
 
   .session__title {
+    margin-top: var(--space-5);
     font-size: var(--text-h3);
   }
 
@@ -71,11 +103,22 @@ const href = `/sesiones/${session.id}/`;
     margin-top: var(--space-4);
   }
 
+  .session__for {
+    margin-top: var(--space-3);
+  }
+
+  .session__for span {
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
   .session__facts {
     display: grid;
-    gap: var(--space-3);
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3) var(--space-4);
     margin-top: var(--space-5);
-    padding-top: var(--space-5);
+    margin-bottom: var(--space-6);
+    padding-top: var(--space-4);
     border-top: 1px solid var(--color-surface-line);
     font-size: var(--text-small);
     line-height: 1.5;
@@ -90,12 +133,37 @@ const href = `/sesiones/${session.id}/`;
     margin: 0;
   }
 
-  .session__facts {
-    margin-bottom: var(--space-6);
-  }
-
   .session__action {
     align-self: flex-start;
     margin-top: auto;
+  }
+
+  /* Wide card (one per row on tablets): the diagram plate on the left, the text beside it. */
+  @container (min-width: 34rem) {
+    .session__inner {
+      display: grid;
+      grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+      padding: var(--space-4);
+    }
+
+    .session__figure {
+      aspect-ratio: 1;
+    }
+
+    .session__body {
+      padding: var(--space-2) var(--space-4) var(--space-2) 0;
+    }
+
+    .session__title {
+      margin-top: 0;
+    }
+
+    .session__facts {
+      grid-template-columns: repeat(2, max-content);
+      column-gap: var(--space-7);
+      margin-bottom: var(--space-5);
+    }
   }
 </style>

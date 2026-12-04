@@ -2,41 +2,48 @@
 import { site } from '../config/site';
 
 const connected = Boolean(site.newsletterAction);
+const helper = connected
+  ? 'Puedes darte de baja cuando quieras.'
+  : 'Las suscripciones abren muy pronto. Gracias por tu interés.';
 ---
 
 <section class="newsletter" id="notas" aria-labelledby="notas-title">
-  <div class="wrap newsletter__inner">
-    <div class="newsletter__copy">
+  <div class="wrap">
+    <div class="rule-head">
       <h2 id="notas-title">Notas para cada <em>lunación</em></h2>
-      <p>Recibe reflexiones astrológicas sin ruido, directo en tu correo.</p>
     </div>
 
-    <form
-      class="newsletter__form"
-      method="post"
-      action={connected ? site.newsletterAction : undefined}
-      data-newsletter
-      data-connected={String(connected)}
-      novalidate
-    >
-      <label for="newsletter-email">Tu correo electrónico</label>
-      <div class="newsletter__row">
-        <input
-          id="newsletter-email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          inputmode="email"
-          required
-          placeholder="nombre@correo.com"
-          aria-describedby="newsletter-status"
-        />
-        <button class="button" type="submit">Suscribirme</button>
-      </div>
-      <p id="newsletter-status" class="newsletter__status" data-status aria-live="polite">
-        Puedes darte de baja cuando quieras.
-      </p>
-    </form>
+    <div class="newsletter__inner">
+      <p class="newsletter__copy">Recibe reflexiones astrológicas sin ruido, directo en tu correo.</p>
+
+      <form
+        class="newsletter__form"
+        method={connected ? 'post' : undefined}
+        action={connected ? site.newsletterAction : undefined}
+        data-newsletter
+        data-connected={String(connected)}
+        novalidate
+      >
+        <label for="newsletter-email">Tu correo electrónico</label>
+        <div class="newsletter__row">
+          <input
+            id="newsletter-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            required
+            placeholder="nombre@correo.com"
+            aria-describedby="newsletter-status"
+            disabled={!connected}
+          />
+          <button class="button" type="submit" disabled={!connected}>Suscribirme</button>
+        </div>
+        <p id="newsletter-status" class="newsletter__status" data-status data-state={connected ? undefined : 'info'}>
+          {helper}
+        </p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -44,6 +51,20 @@ const connected = Boolean(site.newsletterAction);
   const form = document.querySelector<HTMLFormElement>('[data-newsletter]');
   const status = form?.querySelector<HTMLElement>('[data-status]');
   const input = form?.querySelector<HTMLInputElement>('input[type="email"]');
+  const helper = status?.textContent?.trim() ?? '';
+
+  const clearError = () => {
+    if (!input || !status || input.getAttribute('aria-invalid') !== 'true') return;
+    input.removeAttribute('aria-invalid');
+    delete status.dataset.state;
+    status.removeAttribute('role');
+    status.textContent = helper;
+  };
+
+  // Once the visitor fixes the address, the error goes away right away.
+  input?.addEventListener('input', () => {
+    if (input.checkValidity()) clearError();
+  });
 
   form?.addEventListener('submit', (event) => {
     if (!input || !status) return;
@@ -51,16 +72,12 @@ const connected = Boolean(site.newsletterAction);
       event.preventDefault();
       input.setAttribute('aria-invalid', 'true');
       status.dataset.state = 'error';
+      // Announced once through role="alert"; focus stays where the visitor is.
+      status.setAttribute('role', 'alert');
       status.textContent = 'Escribe un correo con el formato nombre@correo.com.';
-      input.focus();
       return;
     }
-    input.removeAttribute('aria-invalid');
-    if (form.dataset.connected !== 'true') {
-      event.preventDefault();
-      status.dataset.state = 'info';
-      status.textContent = 'Las suscripciones abren muy pronto. Gracias por tu interés.';
-    }
+    clearError();
   });
 </script>
 
@@ -73,13 +90,11 @@ const connected = Boolean(site.newsletterAction);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: var(--space-6) var(--space-8);
-    align-items: end;
-    padding-top: var(--space-8);
-    border-top: 1px solid var(--color-line);
+    align-items: start;
+    margin-top: var(--space-5);
   }
 
-  .newsletter__copy p {
-    margin-top: var(--space-3);
+  .newsletter__copy {
     max-width: 38ch;
   }
 
@@ -102,7 +117,7 @@ const connected = Boolean(site.newsletterAction);
     padding: 0 var(--space-4);
     border: 1px solid var(--color-line-strong);
     border-radius: var(--radius-control);
-    background: color-mix(in oklab, var(--color-canvas) 60%, white);
+    background: var(--color-input);
     transition: border-color var(--duration-ui) var(--ease-out);
   }
 
@@ -111,12 +126,18 @@ const connected = Boolean(site.newsletterAction);
     opacity: 1;
   }
 
-  .newsletter__row input:hover {
+  .newsletter__row input:hover:not(:disabled) {
     border-color: var(--color-heading);
   }
 
+  .newsletter__row input:disabled {
+    border-style: dashed;
+    background: transparent;
+    cursor: not-allowed;
+  }
+
   .newsletter__row input[aria-invalid='true'] {
-    border-color: #9b1c31;
+    border-color: var(--color-error);
   }
 
   .newsletter__status {
@@ -126,16 +147,17 @@ const connected = Boolean(site.newsletterAction);
   }
 
   .newsletter__status[data-state='error'] {
-    color: #9b1c31;
+    color: var(--color-error);
   }
 
   .newsletter__status[data-state='info'] {
     color: var(--color-heading);
   }
 
-  @media (max-width: 47.99rem) {
+  @media (max-width: 55.99rem) {
     .newsletter__inner {
       grid-template-columns: 1fr;
+      gap: var(--space-5);
     }
 
     .newsletter__row {

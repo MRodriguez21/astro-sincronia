@@ -5,15 +5,17 @@
  * refreshed in the browser for the visitor's own date.
  */
 import { SIGNS, skyAt, nextLunation } from '../lib/sky';
-import { point, labelArc, moonLitPath } from '../lib/wheel';
+import { point, labelArc, moonLitPath, chordBetween } from '../lib/wheel';
 import { describeSky } from '../lib/sky-copy';
+import { site } from '../config/site';
 
-const R = { outer: 280, band: 228, inner: 150, core: 34, sun: 196, moon: 162, labelTop: 246, labelBottom: 262 };
+const R = { outer: 280, band: 228, inner: 136, core: 34, sun: 196, moon: 162, labelTop: 246, labelBottom: 262 };
 const GLYPH = 13;
 
 const now = new Date();
 const sky = skyAt(now);
-const copy = describeSky(sky, nextLunation(now, 0), nextLunation(now, 180));
+const copy = describeSky(sky, nextLunation(now, 0), nextLunation(now, 180), true);
+const newsletterOpen = Boolean(site.newsletterAction);
 
 const ticks = Array.from({ length: 72 }, (_, i) => {
   const lon = i * 5;
@@ -28,11 +30,10 @@ const dividers = SIGNS.map((_, i) => {
 });
 const sunAt = point(sky.sun.longitude, R.sun);
 const moonAt = point(sky.moon.longitude, R.moon);
-const [cx1, cy1] = point(sky.sun.longitude, R.inner);
-const [cx2, cy2] = point(sky.moon.longitude, R.inner);
+const chord = chordBetween(sunAt, moonAt, GLYPH + 4);
 ---
 
-<figure class="sky" data-sky data-r-sun={R.sun} data-r-moon={R.moon} data-r-inner={R.inner} data-glyph={GLYPH}>
+<figure class="sky" data-sky data-r-sun={R.sun} data-r-moon={R.moon} data-glyph={GLYPH}>
   <svg class="sky__wheel" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false">
     <defs>
       {SIGNS.map((_, i) => <path id={`sky-arc-${i}`} d={labelArc(i * 30, R.labelTop, R.labelBottom)} />)}
@@ -71,7 +72,7 @@ const [cx2, cy2] = point(sky.moon.longitude, R.inner);
     </g>
 
     <g class="sky__bodies">
-      <line class="sky__chord" data-chord x1={cx1} y1={cy1} x2={cx2} y2={cy2} />
+      <line class="sky__chord" data-chord {...(chord ?? { x1: 0, y1: 0, x2: 0, y2: 0 })} visibility={chord ? undefined : 'hidden'} />
 
       <g class="sky__body" data-sun transform={`translate(${sunAt[0]} ${sunAt[1]})`}>
         <circle r={GLYPH} class="sky__disc" />
@@ -85,16 +86,26 @@ const [cx2, cy2] = point(sky.moon.longitude, R.inner);
     </g>
   </svg>
 
-  <figcaption class="sky__caption" aria-live="polite">
+  <figcaption class="sky__caption">
+    <span class="sky__key" aria-hidden="true">
+      <span>
+        <svg viewBox="-8 -8 16 16" focusable="false"><circle r="6.5" class="sky__disc" /><circle r="1.4" class="sky__sun-dot" /></svg>
+        Sol
+      </span>
+      <span>
+        <svg viewBox="-8 -8 16 16" focusable="false"><circle r="6.5" class="sky__disc" /><path d="M0 -6.5 A6.5 6.5 0 0 1 0 6.5 A3 6.5 0 0 0 0 -6.5 Z" class="sky__moon-shadow" /></svg>
+        Luna
+      </span>
+    </span>
     <span data-sky-text>{copy.today}</span>
-    <span data-sky-next>{copy.next}</span>
-    <a href="#notas">Recibe una nota en cada lunación</a>
+    <span data-sky-next hidden={!copy.next}>{copy.next}</span>
+    {newsletterOpen && <a href="#notas">Recibe una nota en cada lunación</a>}
   </figcaption>
 </figure>
 
 <script>
   import { skyAt, nextLunation } from '../lib/sky';
-  import { point, moonLitPath } from '../lib/wheel';
+  import { point, moonLitPath, chordBetween } from '../lib/wheel';
   import { describeSky } from '../lib/sky-copy';
 
   const root = document.querySelector<HTMLElement>('[data-sky]');
@@ -105,22 +116,26 @@ const [cx2, cy2] = point(sky.moon.longitude, R.inner);
     const r = (key: string) => Number(root.dataset[key]);
     const [sx, sy] = point(sky.sun.longitude, r('rSun'));
     const [mx, my] = point(sky.moon.longitude, r('rMoon'));
-    const [cx1, cy1] = point(sky.sun.longitude, r('rInner'));
-    const [cx2, cy2] = point(sky.moon.longitude, r('rInner'));
 
     root.querySelector('[data-sun]')?.setAttribute('transform', `translate(${sx} ${sy})`);
     root.querySelector('[data-moon]')?.setAttribute('transform', `translate(${mx} ${my})`);
     root.querySelector('[data-moon-shadow]')?.setAttribute('d', moonLitPath(sky.elongation + 180, r('glyph')));
     const chord = root.querySelector('[data-chord]');
-    chord?.setAttribute('x1', String(cx1));
-    chord?.setAttribute('y1', String(cy1));
-    chord?.setAttribute('x2', String(cx2));
-    chord?.setAttribute('y2', String(cy2));
+    const ends = chordBetween([sx, sy], [mx, my], r('glyph') + 4);
+    if (chord && ends) {
+      for (const [key, value] of Object.entries(ends)) chord.setAttribute(key, String(value));
+      chord.removeAttribute('visibility');
+    } else {
+      chord?.setAttribute('visibility', 'hidden');
+    }
 
     const text = root.querySelector('[data-sky-text]');
     const next = root.querySelector('[data-sky-next]');
     if (text) text.textContent = copy.today;
-    if (next) next.textContent = copy.next;
+    if (next) {
+      next.textContent = copy.next;
+      next.removeAttribute('hidden');
+    }
   }
 </script>
 
@@ -166,7 +181,7 @@ const [cx2, cy2] = point(sky.moon.longitude, R.inner);
   }
 
   .sky__core-sphere {
-    fill: var(--color-canvas);
+    fill: var(--glyph-bg, var(--color-canvas));
   }
 
   .sky__chord {
@@ -177,7 +192,7 @@ const [cx2, cy2] = point(sky.moon.longitude, R.inner);
   }
 
   .sky__disc {
-    fill: var(--color-canvas);
+    fill: var(--glyph-bg, var(--color-canvas));
     stroke: currentColor;
     stroke-width: 1.3;
   }
@@ -208,9 +223,45 @@ const [cx2, cy2] = point(sky.moon.longitude, R.inner);
     font-weight: 500;
   }
 
+  /* A drawn key so the marks on the wheel can be read without prior knowledge. */
+  .sky__key {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-5);
+    margin-bottom: var(--space-2);
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .sky__key > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .sky__key svg {
+    width: 1rem;
+    height: 1rem;
+    overflow: visible;
+  }
+
+  .sky__key .sky__disc {
+    stroke-width: 1;
+  }
+
+  @media (pointer: coarse) {
+    .sky__caption a {
+      padding-block: var(--space-3);
+      margin-top: 0;
+    }
+  }
+
   @media (max-width: 40rem) {
     .sky__label {
-      font-size: 23px;
+      font-size: 26px;
     }
   }
 

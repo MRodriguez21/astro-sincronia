@@ -4,6 +4,8 @@ import { site } from '../config/site';
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+// On the home page the hero owns the one filled button; the header CTA steps back to outline.
+const isHome = path === '/';
 ---
 
 <header class="site-header">
@@ -29,7 +31,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
           ))
         }
       </ul>
-      <a class="button site-nav__cta" href="/sesiones/#reservar">Agendar lectura</a>
+      <a class:list={['button', 'site-nav__cta', { 'button--quiet': isHome }]} href="/sesiones/#reservar">Agendar lectura</a>
     </nav>
   </div>
 </header>
@@ -38,17 +40,27 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const nav = document.getElementById('site-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      nav.dataset.open = String(!open);
-    });
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.dataset.open = String(open);
+    };
+    const isOpen = () => nav.dataset.open === 'true';
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.dataset.open === 'true') {
-        toggle.setAttribute('aria-expanded', 'false');
-        nav.dataset.open = 'false';
+      if (event.key === 'Escape' && isOpen()) {
+        setOpen(false);
         toggle.focus();
       }
+    });
+    // Close when the visitor taps outside the menu or tabs out of it.
+    document.addEventListener('pointerdown', (event) => {
+      const target = event.target as Node;
+      if (isOpen() && !nav.contains(target) && !toggle.contains(target)) setOpen(false);
+    });
+    nav.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (isOpen() && next && !nav.contains(next) && next !== toggle) setOpen(false);
     });
   }
 </script>
@@ -121,13 +133,14 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     height: 20px;
   }
 
-  @media (max-width: 47.99rem) {
-    .menu-toggle {
+  /* Below 56rem the nav collapses behind "Menú". Without JavaScript it stays open. */
+  @media (max-width: 55.99rem) {
+    :global(.js) .menu-toggle {
       display: inline-flex;
     }
 
     .site-nav {
-      display: none;
+      display: flex;
       flex-basis: 100%;
       flex-direction: column;
       align-items: stretch;
@@ -135,7 +148,11 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       padding-bottom: var(--space-5);
     }
 
-    .site-nav[data-open='true'] {
+    :global(.js) .site-nav {
+      display: none;
+    }
+
+    :global(.js) .site-nav[data-open='true'] {
       display: flex;
     }
 
@@ -153,6 +170,14 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     .site-nav ul a[aria-current='page'] {
       color: var(--color-heading);
       border-bottom-color: var(--color-line);
+    }
+  }
+
+  /* Narrow phones (320px): keep the logo and "Menú" on one row. */
+  @media (max-width: 22.5rem) {
+    .site-header__inner {
+      --logo-size: 1.55rem;
+      gap: var(--space-3);
     }
   }
 </style>

@@ -17,10 +17,19 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 
 type Lunation = { date: Date; sign: Sign };
 
-export function describeSky(sky: SkySnapshot, newMoon: Lunation, fullMoon: Lunation) {
-  const today =
-    `Hoy, ${dayMonth.format(sky.date)}, el Sol está en ${sky.sun.sign} y la Luna en ${sky.moon.sign}. ` +
-    `${capitalize(sky.phase)}: ${PHASE_MEANING[sky.phase]}.`;
+/**
+ * Caption for the sky wheel. `dated` is the build-time text: it names its
+ * own date instead of saying "hoy", so it stays true if the page is served
+ * days later without JavaScript; the browser replaces it with today's sky.
+ */
+export function describeSky(sky: SkySnapshot, newMoon: Lunation, fullMoon: Lunation, dated = false) {
+  const date = dayMonth.format(sky.date);
+  const meaning = `${capitalize(sky.phase)}: ${PHASE_MEANING[sky.phase]}.`;
+  if (dated) {
+    return { today: `Cielo del ${date}: el Sol en ${sky.sun.sign} y la Luna en ${sky.moon.sign}. ${meaning}`, next: '' };
+  }
+
+  const today = `Hoy, ${date}, el Sol está en ${sky.sun.sign} y la Luna en ${sky.moon.sign}. ${meaning}`;
 
   const upcoming = newMoon.date < fullMoon.date ? { name: 'luna nueva', ...newMoon } : { name: 'luna llena', ...fullMoon };
   const next = `Próxima ${upcoming.name}: ${dayMonth.format(upcoming.date)}, en ${upcoming.sign}.`;

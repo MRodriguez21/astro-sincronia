@@ -30,6 +30,29 @@ export function labelArc(start: number, radiusTop: number, radiusBottom: number)
 }
 
 /**
+ * Chord between two bodies, trimmed so it starts and ends at the edge of
+ * each disc. Null when the bodies sit too close for a visible line.
+ */
+export function chordBetween(
+  a: [number, number],
+  b: [number, number],
+  trim: number,
+): { x1: number; y1: number; x2: number; y2: number } | null {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const length = Math.hypot(dx, dy);
+  if (length < trim * 2 + 6) return null;
+  const ux = dx / length;
+  const uy = dy / length;
+  return {
+    x1: r2(a[0] + ux * trim),
+    y1: r2(a[1] + uy * trim),
+    x2: r2(b[0] - ux * trim),
+    y2: r2(b[1] - uy * trim),
+  };
+}
+
+/**
  * Lit part of the lunar disc for a given Sun–Moon elongation, as seen from
  * the northern hemisphere (waxing light on the right). The shadow is the
  * same shape for elongation + 180°.

@@ -1,4 +1,10 @@
 ---
+/**
+ * Home: "La lámina de efemérides".
+ * The page read as an ephemeris plate: the sky framed as a plate,
+ * hairline-ruled section titles, lavender session cards with the
+ * diagram set in its own plate.
+ */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SkyWheel from '../components/SkyWheel.astro';
@@ -19,35 +25,44 @@ const sessions = (await getCollection('sesiones')).sort((a, b) => a.data.order -
         Leo tu carta natal con una mirada psicológica y evolutiva: para entender tus patrones, tus ciclos y lo que hoy
         te pide crecer. Sesiones online, en un lenguaje claro y sin fatalismos.
       </p>
-      <a class="button" href="#sesiones">Explorar mis sesiones</a>
+      <a class="button" href="#sesiones">Ver las sesiones</a>
     </div>
-    <div class="hero__sky">
+    <div class="plate">
       <SkyWheel />
     </div>
   </section>
 
   <section class="sessions wrap" id="sesiones" aria-labelledby="sesiones-title">
-    <div class="sessions__intro">
+    <div class="rule-head">
       <h2 id="sesiones-title">Elige la lectura según el <em>momento</em> que vives</h2>
+    </div>
+    <div class="section-lede">
       <p>
         Todas las sesiones son online, por videollamada, y quedan grabadas para que puedas volver a escucharlas con
-        calma.
+        calma. La lectura no predice hechos: te ayuda a comprenderte.
+      </p>
+      <p>
+        Solo necesitas tu fecha, hora y lugar de nacimiento.{' '}
+        <a href="/preguntas-frecuentes/#hora-de-nacimiento">¿No sabes tu hora exacta?</a>
       </p>
     </div>
+
     <div class="sessions__grid">
       {sessions.map((session) => <SessionCard session={session} />)}
     </div>
   </section>
 
   <section class="about wrap" id="sobre-mi" aria-labelledby="sobre-mi-title">
+    <div class="rule-head">
+      <h2 id="sobre-mi-title">Entre la psicología y el <em>cielo</em></h2>
+    </div>
     <div class="about__box">
-      <div class="about__portrait" role="img" aria-label="Retrato pendiente">
+      <div class="about__portrait">
         <PlanetGlyph class="about__portrait-glyph" />
         <p>Retrato pendiente: una foto cálida, con luz natural.</p>
       </div>
 
       <div class="about__text">
-        <h2 id="sobre-mi-title">Entre la psicología y el <em>cielo</em></h2>
         <PendingNote text="Historia de ejemplo. Reemplazar por la biografía real." />
         <div class="prose">
           <p>
@@ -76,13 +91,13 @@ const sessions = (await getCollection('sesiones')).sort((a, b) => a.data.order -
 </BaseLayout>
 
 <style>
-  /* Hero */
+  /* Hero: copy on the left, the sky framed as a plate on the right. */
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: var(--space-8);
     align-items: center;
-    padding-block: var(--space-9) var(--space-8);
+    padding-block: var(--space-8);
   }
 
   .hero__copy {
@@ -98,24 +113,28 @@ const sessions = (await getCollection('sesiones')).sort((a, b) => a.data.order -
     margin-top: var(--space-6);
   }
 
-  .hero__sky {
-    width: 100%;
-    max-width: 34rem;
+  .plate {
     justify-self: end;
+    width: 100%;
+    max-width: 36rem;
+    padding: clamp(var(--space-4), 3vw, var(--space-6));
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-plate);
+    --glyph-bg: var(--color-plate);
+  }
+
+  .section-lede {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    max-width: 56ch;
   }
 
   /* Sessions */
   .sessions {
     margin-top: var(--section-gap);
     scroll-margin-top: var(--space-6);
-  }
-
-  .sessions__intro {
-    max-width: 40rem;
-  }
-
-  .sessions__intro p {
-    margin-top: var(--space-4);
   }
 
   .sessions__grid {
@@ -131,12 +150,13 @@ const sessions = (await getCollection('sesiones')).sort((a, b) => a.data.order -
   }
 
   .about__box {
-    --glyph-bg: var(--color-surface);
+    --glyph-bg: var(--color-canvas);
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: var(--space-8);
     align-items: start;
-    padding: clamp(var(--space-5), 4vw, var(--space-8));
+    margin-top: var(--space-7);
+    padding: clamp(var(--space-4), 3vw, var(--space-6));
     border-radius: var(--radius-card);
     background: var(--color-surface);
   }
@@ -148,12 +168,16 @@ const sessions = (await getCollection('sesiones')).sort((a, b) => a.data.order -
     gap: var(--space-4);
     aspect-ratio: 4 / 5;
     padding: var(--space-5);
-    border: 1px dashed var(--color-line-strong);
-    border-radius: var(--radius-card);
+    border: 1px solid var(--color-surface-line);
+    border-radius: var(--radius-control);
+    background: var(--color-canvas);
     color: var(--color-heading);
     text-align: center;
-    font-size: var(--text-small);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
     font-style: italic;
+    font-weight: 500;
+    line-height: 1.35;
   }
 
   .about__portrait :global(.about__portrait-glyph) {
@@ -161,8 +185,9 @@ const sessions = (await getCollection('sesiones')).sort((a, b) => a.data.order -
     height: 4rem;
   }
 
-  .about__text h2 {
-    margin-bottom: var(--space-4);
+  .about__text {
+    padding-block: var(--space-4);
+    padding-right: var(--space-4);
   }
 
   .about__text .prose {
@@ -171,7 +196,7 @@ const sessions = (await getCollection('sesiones')).sort((a, b) => a.data.order -
 
   .about__subhead {
     margin-top: var(--space-7);
-    font-size: 1.375rem;
+    font-size: var(--text-h4);
   }
 
   .about__training {
@@ -195,7 +220,6 @@ const sessions = (await getCollection('sesiones')).sort((a, b) => a.data.order -
   @media (max-width: 63.99rem) {
     .sessions__grid {
       grid-template-columns: 1fr;
-      max-width: 36rem;
     }
   }
 
@@ -206,18 +230,22 @@ const sessions = (await getCollection('sesiones')).sort((a, b) => a.data.order -
       padding-block: var(--space-7) var(--space-6);
     }
 
-    .hero__sky {
-      justify-self: center;
-      max-width: 28rem;
+    .plate {
+      justify-self: start;
+      max-width: 30rem;
     }
 
     .about__box {
       grid-template-columns: 1fr;
-      gap: var(--space-6);
+      gap: var(--space-5);
     }
 
     .about__portrait {
       max-width: 20rem;
+    }
+
+    .about__text {
+      padding: 0 var(--space-2) var(--space-2);
     }
   }
 </style>

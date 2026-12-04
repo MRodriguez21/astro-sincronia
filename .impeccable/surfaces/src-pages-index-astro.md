@@ -19,9 +19,9 @@ OWN-WORLD: Blanco Nube canvas with a faint paper grain; everything drawn in hair
 
 STORY: The visitor sees today's sky and understands this is a chart reading practice, reads the thesis (self-knowledge, not fortune), picks one of three sessions by its moment of life, meets the person, and leaves an email for lunation notes.
 
-FIRST VIEWPORT: Left column, left-aligned: H1 at 52px, subtitle, sapphire "Explorar mis sesiones". Right column: wheel about 520px wide with Sun and Moon placed by real longitude, a chord between them, the phase-accurate Moon drawn; caption under it names today's signs and phase.
+FIRST VIEWPORT: Left column, left-aligned: H1 at 52px, subtitle, sapphire "Ver las sesiones" (the only filled button in view; the header CTA is outlined on this page). Right column: the wheel (about 480px) framed as a plate on the Lámina ground, with Sun and Moon placed by real longitude, a chord joining them, the phase-accurate Moon drawn; a drawn Sol/Luna key and a caption under it name today's signs and phase. On phones the copy and button come first and the plate follows below the fold: accepted on 2026-12-04 so the promise and the action are read in the first screen.
 
-FORM: Editorial ephemeris plate; seed: none (pinned) "Estructura de la Página de Inicio (Home)" of the owner's identity guide fixes sections and order.
+FORM: Editorial ephemeris plate; seed: none (pinned). World pinned by the owner's identity guide, as recorded in PRODUCT.md "Brand Commitments": "Palette: Blanco Nube Cálido #F6F5F2 (canvas, ~80%) … Violeta Evolutivo #330072 … Lavanda Niebla #E8E1F4 … Azul Zafiro Medio #2C5282", "Type: Cormorant Garamond for titles and logo … Plus Jakarta Sans for body", "Imagery: fine line art in #330072 … No black space backgrounds", "Shapes: softly rounded corners (8px or 12px)", "Footer is the only dark area". First surface pinned by the guide's "Estructura de la Página de Inicio (Home)" (sections and order) and by the owner's pick on 2026-12-04 between two built proposals: "Me quedo con la opcion http://localhost:4322/propuestas/lamina/" (proposal A, "La lámina de efemérides").
 
 Signature interaction and motion: on load the wheel's rings draw in once along their stroke, then Sun and Moon settle onto their degrees. Nothing else moves on its own. Reduced motion renders the final state.
 

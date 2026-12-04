@@ -31,8 +31,12 @@ html {
 body {
   min-height: 100dvh;
   background-color: var(--color-canvas);
-  /* Soft paper grain, per the guide's "texturas suaves (papel)". */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 0 0 0 0 0 .45 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /*
+   * Soft paper grain, per the guide's "texturas suaves (papel)". The speckle is
+   * neutral and centred on Blanco Nube itself (one noise channel drives R, G and B),
+   * so it adds tooth without shifting the paper's colour.
+   */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.14 0 0 0 .895 .14 0 0 0 .891 .14 0 0 0 .879 0 0 0 0 .6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-body);
@@ -235,9 +239,39 @@ strong {
   cursor: not-allowed;
 }
 
+/* ---------- Section title ruled out to the margin ---------- */
+.rule-head {
+  display: grid;
+  grid-template-columns: auto minmax(var(--space-7), 1fr);
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.rule-head::after {
+  content: '';
+  height: 1px;
+  background: var(--color-line);
+}
+
+@media (max-width: 30rem) {
+  .rule-head {
+    grid-template-columns: 1fr;
+  }
+
+  .rule-head::after {
+    display: none;
+  }
+}
+
 /* ---------- Pending content marker ---------- */
+/* A faint lavender wash plus a dotted rule, so it never reads as a link. */
 .pending {
-  text-decoration: underline dashed var(--color-line-strong);
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--color-surface) 75%, transparent);
+  text-decoration: underline dotted var(--color-line-strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: help;
 }
