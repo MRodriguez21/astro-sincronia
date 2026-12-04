@@ -1,0 +1,112 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+
+const social = site.social.filter((item) => item.url);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo />
+      <p>Astrología psicológica y evolutiva para conocerte con calma.</p>
+    </div>
+
+    <nav aria-label="Pie de página">
+      <ul>
+        {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/preguntas-frecuentes/">Preguntas frecuentes y contacto</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <ul>
+        <li><a href="/privacidad/">Política de privacidad</a></li>
+        <li><a href="/aviso-etico/">Aviso ético de consulta</a></li>
+        {
+          social.map((item) => (
+            <li>
+              <a href={item.url} rel="me noopener" target="_blank">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <p class="site-footer__ethics">
+      La astrología es una herramienta de autoconocimiento. No sustituye la atención médica, psicológica,
+      legal ni financiera, ni predice hechos concretos.
+    </p>
+
+    <p class="site-footer__legal">© {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --glyph-bg: var(--color-footer);
+    --logo-color: var(--color-on-footer);
+    margin-top: var(--section-gap);
+    padding-block: var(--space-8) var(--space-6);
+    background: var(--color-footer);
+    color: var(--color-on-footer);
+    font-size: var(--text-small);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: var(--space-7) var(--space-6);
+  }
+
+  .site-footer__brand p {
+    max-width: 30ch;
+    margin-top: var(--space-4);
+    color: var(--color-on-footer-soft);
+  }
+
+  .site-footer ul {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer a:not(.logo) {
+    color: var(--color-on-footer);
+    text-decoration-color: color-mix(in oklab, var(--color-on-footer) 35%, transparent);
+  }
+
+  .site-footer a:not(.logo):hover {
+    text-decoration-color: var(--color-on-footer);
+  }
+
+  .site-footer :focus-visible {
+    outline-color: var(--color-on-footer);
+  }
+
+  .site-footer__ethics,
+  .site-footer__legal {
+    grid-column: 1 / -1;
+    color: var(--color-on-footer-soft);
+  }
+
+  .site-footer__ethics {
+    padding-top: var(--space-6);
+    padding-right: max(0px, calc(100% - 70ch));
+    border-top: 1px solid color-mix(in oklab, var(--color-on-footer) 18%, transparent);
+  }
+
+  .site-footer__legal {
+    margin-top: calc(-1 * var(--space-5));
+  }
+
+  @media (max-width: 47.99rem) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

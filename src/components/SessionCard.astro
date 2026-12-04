@@ -1,0 +1,101 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SessionDiagram from './SessionDiagram.astro';
+import { pending, PENDING_TITLE } from '../lib/pending';
+
+interface Props {
+  session: CollectionEntry<'sesiones'>;
+  headingLevel?: 'h2' | 'h3';
+}
+const { session, headingLevel = 'h3' } = Astro.props;
+const { title, diagram, moment, summary, duration, modality, forWhom } = session.data;
+const Heading = headingLevel;
+const time = pending(duration);
+const href = `/sesiones/${session.id}/`;
+---
+
+<article class="session">
+  <SessionDiagram kind={diagram} />
+  <Heading class="session__title">{title}</Heading>
+  <p class="session__moment">{moment}</p>
+  <p class="session__summary">{summary}</p>
+
+  <dl class="session__facts">
+    <div>
+      <dt>Duración</dt>
+      <dd class:list={{ pending: time.pending }} title={time.pending ? PENDING_TITLE : undefined}>{time.text}</dd>
+    </div>
+    <div>
+      <dt>Modalidad</dt>
+      <dd>{modality}</dd>
+    </div>
+    <div>
+      <dt>Para quién</dt>
+      <dd>{forWhom}</dd>
+    </div>
+  </dl>
+
+  <a class="button button--quiet session__action" href={href}>
+    Ver detalles y reservar<span class="visually-hidden">: {title}</span>
+  </a>
+</article>
+
+<style>
+  .session {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6) var(--space-5) var(--space-5);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .session :global(.diagram) {
+    margin-bottom: var(--space-5);
+  }
+
+  .session__title {
+    font-size: var(--text-h3);
+  }
+
+  .session__moment {
+    margin-top: var(--space-1);
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .session__summary {
+    margin-top: var(--space-4);
+  }
+
+  .session__facts {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-surface-line);
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .session__facts dt {
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  .session__facts dd {
+    margin: 0;
+  }
+
+  .session__facts {
+    margin-bottom: var(--space-6);
+  }
+
+  .session__action {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+</style>

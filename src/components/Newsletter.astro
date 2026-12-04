@@ -1,0 +1,145 @@
+---
+import { site } from '../config/site';
+
+const connected = Boolean(site.newsletterAction);
+---
+
+<section class="newsletter" id="notas" aria-labelledby="notas-title">
+  <div class="wrap newsletter__inner">
+    <div class="newsletter__copy">
+      <h2 id="notas-title">Notas para cada <em>lunación</em></h2>
+      <p>Recibe reflexiones astrológicas sin ruido, directo en tu correo.</p>
+    </div>
+
+    <form
+      class="newsletter__form"
+      method="post"
+      action={connected ? site.newsletterAction : undefined}
+      data-newsletter
+      data-connected={String(connected)}
+      novalidate
+    >
+      <label for="newsletter-email">Tu correo electrónico</label>
+      <div class="newsletter__row">
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          required
+          placeholder="nombre@correo.com"
+          aria-describedby="newsletter-status"
+        />
+        <button class="button" type="submit">Suscribirme</button>
+      </div>
+      <p id="newsletter-status" class="newsletter__status" data-status aria-live="polite">
+        Puedes darte de baja cuando quieras.
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-newsletter]');
+  const status = form?.querySelector<HTMLElement>('[data-status]');
+  const input = form?.querySelector<HTMLInputElement>('input[type="email"]');
+
+  form?.addEventListener('submit', (event) => {
+    if (!input || !status) return;
+    if (!input.checkValidity()) {
+      event.preventDefault();
+      input.setAttribute('aria-invalid', 'true');
+      status.dataset.state = 'error';
+      status.textContent = 'Escribe un correo con el formato nombre@correo.com.';
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    if (form.dataset.connected !== 'true') {
+      event.preventDefault();
+      status.dataset.state = 'info';
+      status.textContent = 'Las suscripciones abren muy pronto. Gracias por tu interés.';
+    }
+  });
+</script>
+
+<style>
+  .newsletter {
+    margin-top: var(--section-gap);
+  }
+
+  .newsletter__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--space-6) var(--space-8);
+    align-items: end;
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .newsletter__copy p {
+    margin-top: var(--space-3);
+    max-width: 38ch;
+  }
+
+  .newsletter__form label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .newsletter__row {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .newsletter__row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: color-mix(in oklab, var(--color-canvas) 60%, white);
+    transition: border-color var(--duration-ui) var(--ease-out);
+  }
+
+  .newsletter__row input::placeholder {
+    color: var(--color-text-soft);
+    opacity: 1;
+  }
+
+  .newsletter__row input:hover {
+    border-color: var(--color-heading);
+  }
+
+  .newsletter__row input[aria-invalid='true'] {
+    border-color: #9b1c31;
+  }
+
+  .newsletter__status {
+    margin-top: var(--space-2);
+    color: var(--color-text-soft);
+    font-size: var(--text-small);
+  }
+
+  .newsletter__status[data-state='error'] {
+    color: #9b1c31;
+  }
+
+  .newsletter__status[data-state='info'] {
+    color: var(--color-heading);
+  }
+
+  @media (max-width: 47.99rem) {
+    .newsletter__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .newsletter__row {
+      flex-direction: column;
+    }
+  }
+</style>

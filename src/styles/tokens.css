@@ -1,0 +1,72 @@
+/*
+ * AstroSincronía design tokens.
+ * Source of truth for brand values: "Guía de Identidad Visual: AstroSincronía".
+ * Components use the semantic layer, never raw hex.
+ */
+:root {
+  /* Brand primitives (Pantone references from the guide) */
+  --blanco-nube: #f6f5f2; /* 11-0602 TCX */
+  --azul-tinta: #13294b; /* 2767 C */
+  --violeta: #330072; /* 2685 C */
+  --lavanda: #e8e1f4; /* 2635 C */
+  --zafiro: #2c5282; /* 7685 C */
+
+  /* Semantic colour */
+  --color-canvas: var(--blanco-nube);
+  --color-text: var(--azul-tinta);
+  --color-text-soft: color-mix(in oklab, var(--azul-tinta) 82%, var(--blanco-nube));
+  --color-heading: var(--violeta);
+  --color-line: color-mix(in oklab, var(--violeta) 24%, var(--blanco-nube));
+  --color-line-strong: color-mix(in oklab, var(--violeta) 55%, var(--blanco-nube));
+  --color-surface: var(--lavanda);
+  --color-surface-line: color-mix(in oklab, var(--violeta) 18%, var(--lavanda));
+  --color-action: var(--zafiro);
+  --color-action-hover: color-mix(in oklab, var(--zafiro) 82%, var(--azul-tinta));
+  --color-on-action: var(--blanco-nube);
+  --color-footer: var(--azul-tinta);
+  --color-on-footer: var(--blanco-nube);
+  --color-on-footer-soft: var(--lavanda);
+  --color-focus: var(--zafiro);
+  --color-selection: color-mix(in oklab, var(--lavanda) 70%, var(--violeta) 30%);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-h1: clamp(2.75rem, 2.35rem + 1.6vw, 3.25rem); /* 44 → 52px */
+  --text-h2: clamp(2rem, 1.85rem + 0.6vw, 2.25rem); /* 32 → 36px */
+  --text-h3: 1.625rem; /* 26px */
+  --text-body: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem); /* 17 → 18px */
+  --text-ui: 0.9375rem; /* 15px menu and buttons */
+  --text-small: 0.875rem;
+
+  --leading-body: 1.6;
+  --leading-display: 1.08;
+  --tracking-ui: 0.5px;
+
+  /* Space (spacious density) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-gap: clamp(var(--space-8), 4rem + 4vw, var(--space-10));
+
+  /* Layout */
+  --page-max: 75rem;
+  --page-gutter: clamp(1.25rem, 5vw, 3rem);
+  --measure: 62ch;
+
+  /* Shape (guide: 8px or 12px) */
+  --radius-control: 8px;
+  --radius-card: 12px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-ui: 200ms;
+}

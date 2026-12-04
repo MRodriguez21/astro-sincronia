@@ -1,0 +1,46 @@
+---
+import PlanetGlyph from './PlanetGlyph.astro';
+
+interface Props {
+  href?: string;
+  class?: string;
+}
+const { href = '/', class: className } = Astro.props;
+---
+
+<a class:list={['logo', className]} href={href} aria-label="AstroSincronía, ir al inicio">
+  <span aria-hidden="true" class="logo__word">Astr<PlanetGlyph class="logo__planet" /><em>Sincronía</em></span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--logo-color, var(--color-heading));
+    font-family: var(--font-display);
+    font-size: var(--logo-size, 1.75rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .logo__word {
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .logo em {
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .logo :global(.logo__planet) {
+    width: 0.78em;
+    height: 0.78em;
+    margin-inline: -0.03em 0.02em;
+    align-self: center;
+    translate: 0 0.1em;
+  }
+</style>

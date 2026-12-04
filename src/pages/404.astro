@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout title="Página no encontrada">
+  <PageHeader lede="La dirección no existe o cambió de lugar. Puedes volver al inicio o ver las sesiones.">
+    Esta página no está en el <em>mapa</em>
+  </PageHeader>
+  <div class="wrap actions">
+    <a class="button" href="/">Volver al inicio</a>
+    <a class="button button--quiet" href="/sesiones/">Ver sesiones</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+</style>

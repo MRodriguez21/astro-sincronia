@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../config/site';
+
+const faqs = [
+  {
+    q: '¿Qué pasa si no sé mi hora exacta de nacimiento?',
+    a: 'Podemos trabajar igual. Sin la hora exacta no es posible calcular con precisión el ascendente ni las casas, así que la lectura se centra en los planetas y sus relaciones. Si tienes una hora aproximada, también sirve como referencia; te recomiendo buscarla en tu partida o acta de nacimiento.',
+  },
+  {
+    q: '¿La astrología predice el futuro?',
+    a: 'En mi forma de trabajar, no. Uso la carta natal como un mapa psicológico para comprender patrones, ciclos y recursos. Las decisiones siempre son tuyas.',
+  },
+  {
+    q: '¿Cómo son las sesiones?',
+    a: 'Son online, por videollamada. Antes de la sesión te pido tus datos de nacimiento y las preguntas que quieras explorar. Después recibes la grabación.',
+  },
+  {
+    q: '¿Puedo pedir una sinastría sin la otra persona?',
+    a: 'Sí, puede ser una sesión individual. En ese caso te pido que la otra persona esté de acuerdo con que hablemos de su carta.',
+  },
+  {
+    q: '¿Cómo se paga una sesión?',
+    a: '[PENDIENTE] Medios de pago y política de cancelación por confirmar.',
+  },
+];
+---
+
+<BaseLayout
+  title="Preguntas frecuentes y contacto"
+  description="Respuestas claras sobre las sesiones de astrología psicológica: hora de nacimiento, modalidad online, grabación y reservas."
+>
+  <PageHeader lede="Si tu duda no está aquí, escríbeme y te respondo personalmente.">
+    Preguntas <em>frecuentes</em>
+  </PageHeader>
+
+  <section class="wrap faq" aria-label="Preguntas frecuentes">
+    {
+      faqs.map(({ q, a }) => (
+        <details class="faq__item">
+          <summary>{q}</summary>
+          <p class:list={{ pending: a.startsWith('[PENDIENTE]') }}>{a.replace('[PENDIENTE] ', '')}</p>
+        </details>
+      ))
+    }
+  </section>
+
+  <section class="wrap contact" id="contacto" aria-labelledby="contacto-title">
+    <h2 id="contacto-title">Escríbeme</h2>
+    <p>
+      Para dudas sobre las sesiones o colaboraciones: <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq {
+    display: grid;
+    max-width: 48rem;
+  }
+
+  .faq__item {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .faq__item:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .faq__item summary {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary::after {
+    content: '';
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-top: 0.5rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    rotate: 45deg;
+    transition: rotate var(--duration-ui) var(--ease-out);
+  }
+
+  .faq__item[open] summary::after {
+    rotate: 225deg;
+  }
+
+  .faq__item p {
+    max-width: 62ch;
+    padding-bottom: var(--space-5);
+  }
+
+  .contact {
+    margin-top: var(--space-9);
+  }
+
+  .contact p {
+    margin-top: var(--space-3);
+  }
+</style>

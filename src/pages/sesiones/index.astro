@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SessionCard from '../../components/SessionCard.astro';
+import BookingEmbed from '../../components/BookingEmbed.astro';
+
+const sessions = (await getCollection('sesiones')).sort((a, b) => a.data.order - b.data.order);
+
+const steps = [
+  {
+    title: 'Eliges tu sesión y reservas',
+    text: 'Escoges la lectura que corresponde a tu momento y un horario en el calendario, en tu propia zona horaria.',
+  },
+  {
+    title: 'Me envías tus datos de nacimiento',
+    text: 'Fecha, hora exacta y lugar de nacimiento, y una o dos preguntas que quieras explorar. Con eso preparo tu carta.',
+  },
+  {
+    title: 'Nos encontramos por videollamada',
+    text: 'Conversamos sobre tu carta con calma y en un lenguaje claro. Puedes preguntar todo lo que necesites.',
+  },
+  {
+    title: 'Recibes la grabación',
+    text: 'Te envío la grabación de la sesión para que puedas volver a escucharla cuando quieras.',
+  },
+];
+---
+
+<BaseLayout
+  title="Sesiones y reservas"
+  description="Carta natal, Revolución Solar y Tránsitos, y Sinastría: sesiones online de astrología psicológica. Cómo funcionan y cómo reservar."
+>
+  <PageHeader lede="Tres lecturas online para distintos momentos de tu vida. Aquí te cuento cómo funciona cada sesión y puedes reservar tu horario.">
+    Sesiones de astrología <em>psicológica</em>
+  </PageHeader>
+
+  <section class="wrap" aria-label="Sesiones disponibles">
+    <div class="sessions-grid">
+      {sessions.map((session) => <SessionCard session={session} headingLevel="h2" />)}
+    </div>
+  </section>
+
+  <section class="wrap process" id="como-funciona" aria-labelledby="como-funciona-title">
+    <h2 id="como-funciona-title">Cómo funciona una <em>sesión</em></h2>
+    <ol class="process__steps">
+      {
+        steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap booking-section" id="reservar" aria-labelledby="reservar-title">
+    <h2 id="reservar-title">Agendar <em>lectura</em></h2>
+    <p class="booking-section__lede">
+      Elige el día y la hora que te queden mejor. Recibirás la confirmación y los pasos siguientes en tu correo.
+    </p>
+    <BookingEmbed />
+  </section>
+</BaseLayout>
+
+<style>
+  .sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .process {
+    margin-top: var(--section-gap);
+    scroll-margin-top: var(--space-6);
+  }
+
+  .process__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-7);
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .process__steps li {
+    counter-increment: step;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .process__steps li::before {
+    content: counter(step);
+    display: block;
+    margin-bottom: var(--space-3);
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .process__steps h3 {
+    font-size: 1.375rem;
+  }
+
+  .process__steps p {
+    margin-top: var(--space-2);
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+
+  .booking-section {
+    margin-top: var(--section-gap);
+    scroll-margin-top: var(--space-6);
+  }
+
+  .booking-section__lede {
+    max-width: 52ch;
+    margin-block: var(--space-4) var(--space-6);
+  }
+
+  @media (max-width: 63.99rem) {
+    .process__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 39.99rem) {
+    .process__steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

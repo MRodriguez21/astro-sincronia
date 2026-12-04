@@ -1,0 +1,33 @@
+---
+interface Props {
+  lede?: string;
+}
+const { lede } = Astro.props;
+---
+
+<header class="page-header wrap">
+  <h1><slot /></h1>
+  {lede && <p class="page-header__lede">{lede}</p>}
+  <slot name="after" />
+</header>
+
+<style>
+  .page-header {
+    padding-block: var(--space-9) var(--space-7);
+  }
+
+  .page-header h1 {
+    max-width: 22ch;
+  }
+
+  .page-header__lede {
+    max-width: 52ch;
+    margin-top: var(--space-5);
+  }
+
+  @media (max-width: 47.99rem) {
+    .page-header {
+      padding-block: var(--space-7) var(--space-6);
+    }
+  }
+</style>
